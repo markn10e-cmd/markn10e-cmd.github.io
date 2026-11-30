@@ -161,3 +161,15 @@ main.interior { max-width: 56rem; padding-block: clamp(3rem, 7vw, 5.5rem); }
   main.interior { width: 100%; padding: 0; }
   .experience-row { break-inside: avoid; }
 }
+
+.project > p + p { margin-top: .8rem; }
+.project + .project {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+.project-chart {
+  max-width: 42rem;
+  margin: 1.4rem 0;
+}
+.project-chart img { display: block; width: 100%; height: auto; }
+.project-chart figcaption { color: var(--muted); font-size: .9rem; margin-top: .5rem; }
