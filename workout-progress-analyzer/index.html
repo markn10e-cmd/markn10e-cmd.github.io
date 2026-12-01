@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Log workouts, compare exercises, and see the sets behind your progress.">
+  <meta name="theme-color" content="#14241e">
+  <title>Workout Progress Analyzer</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="rail" aria-label="Workspace">
+      <button class="brand" type="button" data-go="overview">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Workout Progress<small>ANALYZER</small></span>
+      </button>
+      <nav class="navigation" aria-label="Main navigation">
+        <div class="nav-group">
+          <span class="nav-label">WORKSPACE</span>
+          <button type="button" data-go="overview"><span aria-hidden="true">▦</span> Overview</button>
+          <button type="button" data-go="log"><span aria-hidden="true">▤</span> Workout log</button>
+        </div>
+        <div class="nav-group">
+          <div class="nav-heading"><span class="nav-label">ROUTINES</span><button class="rail-icon" type="button" data-action="new-routine" aria-label="Create routine" title="Create routine">+</button></div>
+          <div id="routine-nav"></div>
+          <button type="button" data-go="routines"><span aria-hidden="true">⚙</span> Manage routines</button>
+        </div>
+      </nav>
+      <div class="workspace-mode">
+        <div class="mode-caption"><span class="mode-dot" aria-hidden="true"></span><span id="mode-label">Sample data</span></div>
+        <button type="button" id="mode-button" data-action="switch-mode">Open my log</button>
+      </div>
+    </aside>
+
+    <main id="main" tabindex="-1" class="main">
+      <div class="topbar">
+        <p id="breadcrumb" class="breadcrumb">Workspace <span aria-hidden="true">/</span> Overview</p>
+        <div class="top-actions">
+          <button type="button" class="button secondary" data-action="import"><span aria-hidden="true">⇧</span> Import CSV</button>
+          <button type="button" class="button primary" data-action="new-workout"><span aria-hidden="true">+</span> Log workout</button>
+        </div>
+      </div>
+      <div id="content"></div>
+      <footer class="site-footer">
+        <span>BMGT302 · Workout Progress Analyzer</span>
+        <button type="button" data-action="method">How progress is calculated</button>
+      </footer>
+    </main>
+  </div>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><p>This analyzer requires JavaScript to import and analyze your training log.</p></noscript>
+</body>
+</html>
