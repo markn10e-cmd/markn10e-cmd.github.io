@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Estimated strength trends, lift history, and next-session targets from a Strong workout log.">
+  <meta name="theme-color" content="#f2f5f3">
+  <title>Workout Analyzer</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./workout-data.js"></script>
+  <script defer src="./dashboard.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="page-width header-content">
+      <a href="#top" class="brand"><span class="brand-mark" aria-hidden="true"></span> Workout Analyzer</a>
+      <div class="dashboard-tabs" role="tablist" aria-label="Workout dashboard">
+        <button id="tab-overview" type="button" role="tab" aria-selected="true" aria-controls="overview">Overview</button>
+        <button id="tab-lift-history" type="button" role="tab" aria-selected="false" aria-controls="lift-history" tabindex="-1">Lift History</button>
+        <button id="tab-next-session" type="button" role="tab" aria-selected="false" aria-controls="next-session" tabindex="-1">Next Session</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="page-width">
+    <div class="intro">
+      <div>
+        <h1>Workout Analyzer</h1>
+        <p>Compare your lifts and plan the next workout.</p>
+      </div>
+      <div class="period">
+        <span>Analysis period</span>
+        <strong id="analysis-dates"></strong>
+        <span id="period-count"></span>
+      </div>
+    </div>
+
+    <p id="data-error" class="notice" role="alert" hidden>The dashboard data could not be loaded.</p>
+    <noscript><p class="notice">Enable JavaScript to view the workout dashboard.</p></noscript>
+
+    <section id="overview" class="panel" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+      <header class="panel-header">
+        <div>
+          <h2 id="overview-title">How am I doing overall?</h2>
+          <p>Estimated strength change from the first to the latest eligible workout.</p>
+        </div>
+        <div class="chart-key" aria-label="Chart key">
+          <span class="key-decline">Decline</span>
+          <span class="key-gain">Gain</span>
+        </div>
+      </header>
+      <div id="overview-groups" class="overview-groups"></div>
+      <details id="unscored" class="details" hidden>
+        <summary id="unscored-summary"></summary>
+        <ul id="unscored-list"></ul>
+      </details>
+    </section>
+
+    <section id="lift-history" class="panel" role="tabpanel" aria-labelledby="tab-lift-history" tabindex="0" hidden>
+      <header class="panel-header">
+        <div>
+          <h2 id="history-title">What happened on this lift?</h2>
+          <p>Explore the actual set behind each strength estimate.</p>
+        </div>
+      </header>
+      <label class="field-label" for="exercise-select">Exercise</label>
+      <div class="select-wrap"><select id="exercise-select"></select></div>
+      <p id="history-status" class="history-status" aria-live="polite"></p>
+      <div id="history-chart" class="history-chart">
+        <canvas id="history-canvas" aria-label="Estimated strength in pounds over time" role="img"></canvas>
+        <div id="history-points" class="history-points"></div>
+        <div id="history-tooltip" class="chart-tooltip" aria-hidden="true" hidden></div>
+      </div>
+      <details id="history-details" class="details">
+        <summary>View workout records</summary>
+        <table class="workout-table history-table">
+          <thead><tr><th scope="col">Workout date</th><th scope="col">Actual set</th><th scope="col">Estimate</th></tr></thead>
+          <tbody id="history-records"></tbody>
+        </table>
+      </details>
+    </section>
+
+    <section id="next-session" class="panel" role="tabpanel" aria-labelledby="tab-next-session" tabindex="0" hidden>
+      <header class="panel-header">
+        <div>
+          <h2 id="next-title">Next Session</h2>
+          <p id="next-session-source"></p>
+        </div>
+      </header>
+      <table class="workout-table next-table">
+        <thead><tr><th scope="col">Exercise</th><th scope="col">Last Session</th><th scope="col">Next Session</th></tr></thead>
+        <tbody id="next-session-rows"></tbody>
+      </table>
+      <p class="table-note">Add one rep below 12. At 12, use the next verified weight and leave reps unknown.</p>
+    </section>
+  </main>
+</body>
+</html>
