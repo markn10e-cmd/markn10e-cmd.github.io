@@ -67,10 +67,19 @@
 
 <section class="project" aria-labelledby="workout">
   <h2 id="workout">Workout Progress Analyzer</h2>
+  <p>The newer dashboard shows estimated strength trends, lets you inspect the sets behind each score, and suggests targets for the next session.</p>
+  <p><a class="button" href="/workout-analyzer/">Open the Workout Analyzer</a></p>
   <p>I wanted to know which exercises were getting stronger and which needed attention when both the weight and the number of reps changed from workout to workout.</p>
   <p>The Python analyzer reads my Strong workout export, groups sets by exercise and session, and uses an Epley-style strength estimate: weight × (1 + reps ÷ 30). It uses the recorded weight for single-rep sets. The program compares the highest-scoring eligible set from the first session with the highest-scoring one from the latest session. For example, going from 65 lb for 9 reps to 75 lb for 6 reps on incline dumbbell bench press increased the estimate by 6.5%.</p>
   <p><strong>14 of 17 exercises with enough data improved by more than 2.5% on the strength estimate.</strong> An exercise needed at least three eligible sessions spanning at least 14 days. The estimate is a proxy for lifting performance.</p>
 </section>
+
+<section class="project" aria-labelledby="tech-desk">
+  <h2 id="tech-desk">Tech Desk Chatbot</h2>
+  <p>Inspired by my work at UMD’s library tech desk, this student project guides users through common issues with campus Wi-Fi, printing, and accounts. It offers step-by-step troubleshooting based on UMD IT and Libraries guides and points users to the official Service Desk when they need more help.</p>
+  <p><a class="button" href="/tech-desk-chatbot.html">Try the Tech Desk Chatbot</a></p>
+</section>
+
 </article>
 </div>
 

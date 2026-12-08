@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Troubleshoot common UMD student technology problems with steps from official campus guides.">
+  <meta name="theme-color" content="#e21833">
+  <title>Tech Desk Chatbot | UMD Student Project</title>
+  <style>
+:root {
+  color-scheme: light;
+  --maryland-red: #e21833;
+  --red-hover: #b20f2d;
+  --red-tint: #fff0f2;
+  --ink: #000;
+  --muted: #454545;
+  --line: #e6e6e6;
+  --paper: #fff;
+  --page: #fafafa;
+  --maryland-gold: #ffd200;
+  --gold-tint: #fff9db;
+  font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font-size: 1rem; line-height: 1.5; }
+button, textarea { font: inherit; }
+button, a, summary { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+a { color: var(--red-hover); font-weight: 650; text-underline-offset: .19em; }
+a:hover { color: var(--ink); }
+a:focus-visible, button:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+[hidden] { display: none !important; }
+h1, h2, h3, p { margin: 0; }
+.container { width: min(72rem, calc(100% - 4rem)); margin-inline: auto; }
+.site-header { background: var(--paper); border-bottom: 1px solid var(--line); }
+.header-inner { min-height: 4.75rem; display: flex; justify-content: space-between; align-items: center; gap: 1.25rem; }
+.brand { display: flex; gap: .75rem; align-items: center; line-height: 1.3; }
+.brand strong, .brand div > span { display: block; }
+.brand strong { font-size: 1.1rem; letter-spacing: -.015em; }
+.brand div > span { color: var(--muted); font-size: .82rem; }
+.mark, .avatar { display: grid; place-items: center; background: var(--maryland-red); color: var(--paper); width: 2.5rem; height: 2.5rem; border-radius: .75rem; flex: none; }
+.avatar { background: var(--red-tint); color: var(--red-hover); }
+.bubble-icon { display: block; width: 1.12rem; height: .84rem; border: 1.6px solid currentColor; border-radius: .26rem; position: relative; }
+.bubble-icon::before { content: ""; position: absolute; left: .13rem; bottom: -.2rem; width: .29rem; height: .29rem; transform: skewY(-37deg); border-left: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; background: inherit; }
+.bubble-icon::after { content: ""; position: absolute; width: 2px; height: 2px; border-radius: 50%; left: .2rem; top: .25rem; background: currentColor; box-shadow: .22rem 0, .44rem 0; }
+.header-link { font-size: .88rem; text-decoration: none; border: 1px solid var(--line); border-radius: .6rem; padding: .52rem .8rem; text-align: center; }
+.header-link:hover { background: var(--red-tint); }
+.hero { position: relative; isolation: isolate; overflow: hidden; margin-block: 2.2rem 1.45rem; min-height: 12.7rem; display: flex; align-items: center; background: var(--maryland-red); color: var(--paper); border-radius: 1.1rem; box-shadow: inset 0 -4px var(--maryland-gold); }
+.hero::after { content: ""; position: absolute; z-index: -1; inset: 0 0 0 53%; background: radial-gradient(circle, #fff3 1px, transparent 1.6px) center / 15px 15px; mask-image: linear-gradient(90deg, transparent, #0009); }
+.hero-content { padding: 2rem 2.35rem; position: relative; z-index: 1; }
+.hero h1 { font-size: clamp(2.45rem, 5vw, 4.05rem); line-height: 1.04; letter-spacing: -.07em; font-weight: 750; }
+.hero p { margin-top: .75rem; color: var(--paper); font-size: clamp(1rem, 1.65vw, 1.14rem); }
+.hero-art { position: absolute; width: 15.5rem; height: 10rem; right: 2.9rem; top: 50%; transform: translateY(-50%); }
+.large-bubble, .small-bubble { position: absolute; display: flex; align-items: center; justify-content: center; gap: .52rem; border: 1px solid; border-radius: 1.4rem; }
+.large-bubble { width: 8.2rem; height: 5.3rem; left: 1.6rem; top: .8rem; transform: rotate(-9deg); color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.small-bubble { width: 6.2rem; height: 3.9rem; right: .85rem; bottom: .95rem; transform: rotate(9deg); color: var(--ink); background: var(--maryland-gold); border-color: var(--maryland-gold); border-radius: 1rem; }
+.large-bubble::after, .small-bubble::after { content: ""; background: inherit; border: inherit; position: absolute; bottom: -.48rem; height: .95rem; width: .95rem; transform: rotate(45deg); border-left: 0; border-top: 0; }
+.large-bubble::after { left: 1.55rem; } .small-bubble::after { right: 1.3rem; }
+.hero-art span { width: .52rem; height: .52rem; border-radius: 50%; background: currentColor; }
+.layout { display: grid; grid-template-columns: minmax(0, 2.12fr) minmax(18rem, 1fr); gap: 1.35rem; align-items: start; }
+.panel { border: 1px solid var(--line); border-radius: 1rem; background: var(--paper); box-shadow: 0 .18rem .55rem #00000008; }
+.panel h2 { font-size: 1.06rem; letter-spacing: -.015em; font-weight: 750; }
+.panel-heading { display: flex; gap: .75rem; padding: 1rem 1.3rem; align-items: center; border-bottom: 1px solid var(--line); }
+.panel-heading p { color: var(--muted); font-size: .85rem; }
+.reset { margin-left: auto; font-size: .85rem; font-weight: 700; background: transparent; color: var(--red-hover); border: 1px solid var(--line); border-radius: .6rem; padding: .45rem .67rem; min-height: 2.5rem; }
+.chat-body { padding: 1.25rem 1.3rem 1rem; }
+#conversation { display: flex; flex-direction: column; gap: .75rem; }
+.message { padding: .72rem .9rem; border-radius: .85rem; max-width: 89%; overflow-wrap: anywhere; }
+.message.bot { align-self: flex-start; background: #f1f1f1; border-bottom-left-radius: .25rem; }
+.message.user { align-self: flex-end; background: var(--red-tint); border-bottom-right-radius: .25rem; white-space: pre-wrap; }
+.message small { display: block; color: var(--muted); font-size: .82rem; }
+.message h3, .result h3 { font-size: 1.02rem; margin-bottom: .16rem; }
+.result { border: 1px solid var(--line); background: var(--page); border-radius: .85rem; padding: 1rem; overflow-wrap: anywhere; }
+.result ol { margin: .55rem 0 .75rem; padding-left: 1.35rem; }
+.result li + li { margin-top: .35rem; }
+.references { display: flex; flex-direction: column; align-items: start; gap: .26rem; font-size: .88rem; }
+.result > .primary { display: inline-block; margin-bottom: .75rem; text-decoration: none; }
+#interaction { margin-top: 1.1rem; }
+#interaction:empty { display: none; }
+.form-title { display: block; font-weight: 700; margin-bottom: .45rem; }
+textarea { display: block; width: 100%; min-height: 6rem; resize: vertical; border: 1px solid #757575; border-radius: .72rem; padding: .75rem .82rem; color: var(--ink); background: white; }
+textarea::placeholder { color: #666; }
+.form-actions { display: flex; align-items: center; justify-content: flex-end; gap: .65rem; margin-top: .62rem; }
+.error { flex: 1; color: var(--red-hover); font-size: .87rem; }
+.primary, .secondary, .choice { border-radius: .65rem; border: 1px solid transparent; padding: .62rem .88rem; min-height: 2.75rem; font-weight: 700; font-size: .91rem; }
+.primary { color: var(--paper); background: var(--maryland-red); }
+.primary:hover { color: var(--paper); background: var(--red-hover); }
+.secondary, .choice { background: white; color: var(--red-hover); border-color: #c8c8c8; }
+.secondary:hover, .choice:hover { background: var(--red-tint); border-color: var(--red-hover); }
+.choices { display: flex; flex-wrap: wrap; gap: .52rem; }
+.choice { text-align: left; }
+.privacy { margin-top: .8rem; padding-top: .67rem; border-top: 1px solid var(--line); font-size: .82rem; color: var(--muted); }
+.sidebar { display: grid; gap: .9rem; }
+.topics-panel, .support-panel { padding: 1rem; }
+.sidebar p { color: var(--muted); font-size: .89rem; margin-top: .26rem; }
+.topic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .53rem; margin-top: .85rem; }
+.topic { min-height: 2.75rem; padding: .42rem .44rem; text-align: left; display: flex; align-items: center; gap: .42rem; background: #fff; border: 1px solid var(--line); color: var(--ink); border-radius: .65rem; font-size: .83rem; font-weight: 650; }
+.topic:hover, .topic[aria-pressed="true"] { border-color: var(--maryland-red); background: var(--red-tint); color: var(--ink); }
+.topic-icon { display: inline-grid; place-items: center; border-radius: .36rem; width: 1.56rem; height: 1.56rem; background: var(--red-tint); color: var(--red-hover); flex: none; font-family: system-ui, sans-serif; line-height: 1; font-size: 1rem; }
+.support-panel { display: flex; gap: .72rem; background: var(--gold-tint); border-color: #eadb87; }
+.support-icon { display: grid; place-items: center; color: var(--ink); background: var(--maryland-gold); border-radius: 50%; width: 2rem; height: 2rem; flex-shrink: 0; font-weight: 800; }
+.support-panel a { display: inline-block; margin-top: .5rem; font-size: .86rem; }
+.support-panel .phone { margin-left: .6rem; }
+.sources-panel summary { min-height: 2.75rem; padding: .72rem .95rem; color: var(--muted); font-size: .87rem; font-weight: 700; cursor: pointer; }
+.sources-panel ul { margin: 0 1rem 1rem; padding-left: 1.15rem; font-size: .86rem; }
+.sources-panel li + li { margin-top: .4rem; }
+.handoff textarea { min-height: 8rem; font-size: .94rem; margin-block: .75rem; background: #fff; }
+.handoff .form-actions { justify-content: flex-start; flex-wrap: wrap; }
+.handoff .form-actions a { display: inline-block; text-decoration: none; }
+.copy-status { color: var(--muted); font-size: .86rem; margin-top: .45rem; }
+footer { color: var(--muted); text-align: center; font-size: .82rem; padding: 1.55rem 0; }
+footer span { padding-inline: .25rem; }
+@media (max-width: 54rem) {
+  .container { width: min(72rem, calc(100% - 2rem)); }
+  .layout { grid-template-columns: minmax(0, 1fr) minmax(15rem, .62fr); gap: .85rem; }
+  .hero-art { right: .6rem; opacity: .72; }
+  .hero-content { max-width: 75%; }
+  .topic { font-size: .8rem; }
+}
+@media (max-width: 41rem) {
+  .header-inner { min-height: 4.15rem; }
+  .brand div > span { font-size: .74rem; }
+  .header-link { font-size: .76rem; padding: .38rem .48rem; }
+  .hero { margin-top: 1.25rem; min-height: 10.2rem; }
+  .hero-content { max-width: none; padding: 1.5rem; }
+  .hero-art { display: none; }
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .chat-body, .panel-heading { padding-inline: 1rem; }
+  .message { max-width: 96%; }
+  .topic { font-size: .88rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  button, a { transition: background-color .15s, border-color .15s; }
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"><i class="bubble-icon"></i></span>
+        <div><strong>Tech Desk</strong><span>University of Maryland student project</span></div>
+      </div>
+      <a class="header-link" href="https://itsupport.umd.edu/itsupport" target="_blank" rel="noopener">UMD IT Service Desk</a>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-content">
+        <h1 id="page-title">Tech Desk Chatbot</h1>
+        <p>Get step-by-step help with printing, Wi-Fi, campus accounts, and more.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="large-bubble"><span></span><span></span><span></span></div><div class="small-bubble"><span></span><span></span></div></div>
+    </section>
+    <div class="layout">
+      <section class="chat panel" aria-labelledby="chat-title">
+        <div class="panel-heading chat-heading">
+          <span class="avatar" aria-hidden="true"><i class="bubble-icon"></i></span>
+          <div><h2 id="chat-title">Chat with Tech Desk</h2><p>Guided troubleshooting</p></div>
+          <button class="reset" id="reset" type="button" hidden>Start over</button>
+        </div>
+        <div class="chat-body">
+          <div id="conversation" role="log" aria-label="Troubleshooting conversation" aria-live="polite">
+            <div class="message bot"><p>Hi! What tech problem can I help you with today?</p></div>
+          </div>
+          <div id="interaction"></div>
+          <p class="privacy" id="privacy">Your chat stays on this page. Keep passwords and verification codes private.</p>
+          <noscript><p>Enable JavaScript to use the chatbot, or contact the <a href="https://itsupport.umd.edu/itsupport">UMD IT Service Desk</a>.</p></noscript>
+        </div>
+      </section>
+      <aside class="sidebar" aria-label="Topics and support">
+        <section class="panel topics-panel" aria-labelledby="topics-title">
+          <h2 id="topics-title">Common topics</h2>
+          <p>Pick a topic to get started.</p>
+          <div id="topics" class="topic-grid"></div>
+        </section>
+        <section class="panel support-panel" aria-labelledby="support-title">
+          <span class="support-icon" aria-hidden="true">?</span>
+          <div><h2 id="support-title">Need a person?</h2>
+          <p>Connect with the UMD IT Service Desk.</p>
+          <a href="https://itsupport.umd.edu/itsupport" target="_blank" rel="noopener">Open support portal</a>
+          <a class="phone" href="tel:+13014051500">301-405-1500</a></div>
+        </section>
+        <details class="panel sources-panel">
+          <summary>Official troubleshooting guides</summary>
+          <ul id="source-list"></ul>
+        </details>
+      </aside>
+    </div>
+    <footer>University of Maryland student project <span aria-hidden="true">·</span> Based on UMD IT and UMD Libraries guides</footer>
+  </main>
+<script>
+"use strict";
+
+const article = (id) => "https://itsupport.umd.edu/itsupport/?id=kb_article_view&sysparm_article=" + id;
+const guide = (label, url) => ({ label, url });
+
+const guides = {
+  wifi: guide("UMD IT · Connect to eduroam", article("KB0011963")),
+  reconnect: guide("UMD Engineering IT · Troubleshoot eduroam", "https://ask.eng.umd.edu/108840"),
+  print: guide("UMD Libraries · How do I print?", "https://umd.libanswers.com/faq/66289"),
+  floor: guide("UMD Registrar · McKeldin second-floor facilities", "https://registrar.umd.edu/sites/default/files/2025-03/reg-guide-2025-26.pdf#page=31"),
+  funds: guide("UMD Libraries · Add funds to Terrapin Express", "https://umd.libanswers.com/faq/66177"),
+  password: guide("UMD IT · Account management and passphrase reset", article("KB0020688")),
+  duo: guide("UMD IT · Manage your Duo devices", article("KB0013403")),
+  newPhone: guide("UMD IT · Reactivate Duo on a new phone", article("KB0013680")),
+  courses: guide("UMD IT · Find your ELMS-Canvas course", article("KB0010359")),
+  canvasLogin: guide("UMD IT · Log in to ELMS-Canvas", article("KB0011416")),
+  canvasItem: guide("UMD IT · ELMS-Canvas student reminders", article("KB0019122")),
+  contact: guide("UMD IT · Service Desk", "https://itsupport.umd.edu/itsupport"),
+  alerts: guide("UMD IT · Service status", "https://itsupport.umd.edu/itsupport?id=services_status")
+};
+
+const topics = {
+  printing: {
+    label: "Printing", icon: "print",
+    question: "Which printer were you using, and what happened when you tried?",
+    choices: [
+      ["mckeldin", "McKeldin · I sent it, but nothing printed"],
+      ["release", "Another library · My job didn’t print"],
+      ["funds", "My card or print balance isn’t working"],
+      ["firstPrint", "I need to print from a library computer"]
+    ]
+  },
+  wifi: {
+    label: "Wi-Fi", icon: "wifi",
+    question: "What happens when you try to connect to eduroam?",
+    choices: [
+      ["setup", "I’m connecting a device for the first time"],
+      ["reconnect", "It used to work or keeps asking me to sign in"],
+      ["outage", "Other people nearby are also offline"]
+    ]
+  },
+  account: {
+    label: "Account", icon: "user",
+    question: "What’s stopping you from signing in to your UMD account?",
+    choices: [
+      ["reset", "I forgot my passphrase and have a recovery method"],
+      ["locked", "I can’t access a verified recovery phone or email"],
+      ["update", "I know my passphrase and want to change it"]
+    ]
+  },
+  duo: {
+    label: "Duo", icon: "shield",
+    question: "Which of these best describes your Duo issue?",
+    choices: [
+      ["samePhone", "I got a new phone and kept the same number"],
+      ["addDevice", "I can still verify with another Duo method"],
+      ["noDuo", "I can’t use any of my Duo methods"]
+    ]
+  },
+  canvas: {
+    label: "ELMS-Canvas", icon: "book",
+    question: "Where are you getting stuck in ELMS-Canvas?",
+    choices: [
+      ["missingCourse", "A course is missing from my dashboard"],
+      ["loginCanvas", "I can’t sign in to ELMS-Canvas"],
+      ["missingItem", "An assignment, quiz, or page is missing"]
+    ]
+  },
+  other: {
+    label: "Something else", icon: "more",
+    question: "Which topic sounds closest to your issue?",
+    choices: []
+  }
+};
+
+const printSteps = [
+  "Sign in to a library computer with your Directory ID and open the file you want to print.",
+  "Send the file to the library printer and give the job a name you’ll recognize.",
+  "At the print station, use your UMD ID with a funded Terrapin Express account, select your job, and release it."
+];
+
+const fixes = {
+  mckeldin: {
+    title: "Try a second-floor desktop at McKeldin",
+    steps: [
+      "At the print station, check whether the original job is still waiting. If it’s there, select it and release it.",
+      "If the job is missing, open your document on a desktop in McKeldin’s second-floor Terrapin Learning Commons and send it again.",
+      "Return to the print station with your UMD ID, find the new job, and release it."
+    ],
+    sources: [guides.print, guides.floor]
+  },
+  release: {
+    title: "Check the library print release station",
+    steps: [
+      "Use your UMD ID at the print station and look for the job name you entered.",
+      "If the job is listed, select and release it. If the job is missing, resend it from a library computer and try again."
+    ],
+    sources: [guides.print]
+  },
+  funds: {
+    title: "Check your Terrapin Express balance",
+    steps: [
+      "Open the UMD Libraries guide to activate Terrapin Express or add funds to your account.",
+      "Return to the print station and use the UMD ID linked to your funded account to release your job."
+    ],
+    sources: [guides.funds, guides.print]
+  },
+  firstPrint: { title: "Print from a library computer", steps: printSteps, sources: [guides.print] },
+  setup: {
+    title: "Set up eduroam with SecureW2",
+    steps: [
+      "Get online first. On campus, you can temporarily use umd-guest or use a phone hotspot.",
+      "Open UMD’s eduroam guide and choose the instructions for your device. Install and run the SecureW2 setup tool.",
+      "Use your UMD account when prompted, then connect to eduroam."
+    ],
+    sources: [guides.wifi]
+  },
+  reconnect: {
+    title: "Remove the saved eduroam network and reconnect",
+    steps: [
+      "Open your device’s Wi-Fi settings and forget the saved eduroam network.",
+      "Reconnect with SecureW2 using your device’s instructions in the UMD guide. Use umd-guest or another connection to get online during setup.",
+      "If setup asks for a username, use your Directory ID followed by @umd.edu."
+    ],
+    sources: [guides.wifi, guides.reconnect]
+  },
+  outage: {
+    title: "Check UMD’s service alerts",
+    steps: [
+      "Look for a wireless service alert that matches your building or area.",
+      "If you can’t find one, note your building, room or floor, and when the issue started. Include those details when contacting the Service Desk."
+    ],
+    sources: [guides.alerts, guides.contact]
+  },
+  reset: {
+    title: "Reset your Directory ID passphrase",
+    steps: [
+      "Open the official UMD Password Reset portal and enter your Directory ID.",
+      "Choose your verified recovery phone or email and enter the verification code in the UMD portal.",
+      "Set a new passphrase, then try signing in again."
+    ],
+    action: guide("Open UMD Password Reset", "https://account.umd.edu/kiosk/password/forgot"),
+    sources: [guides.password]
+  },
+  locked: {
+    title: "Get help recovering your UMD account",
+    steps: [
+      "If you can’t reach a verified recovery phone or email, contact the UMD IT Service Desk for account recovery.",
+      "Tell them which UMD service you’re trying to access and what happened at sign-in. Keep passphrases and verification codes out of your summary."
+    ],
+    sources: [guides.password, guides.contact]
+  },
+  update: {
+    title: "Change your passphrase in UMD Account Management",
+    steps: [
+      "Sign in to UMD Account Management and open My Passwords.",
+      "Enter your current passphrase, then enter and confirm the new one. Select Reset to apply the change."
+    ],
+    sources: [guides.password]
+  },
+  samePhone: {
+    title: "Reactivate Duo Mobile on your new phone",
+    steps: [
+      "Install Duo Mobile on the new phone. In UMD Account Management, open My Security and add the phone under Duo Devices if you can still verify your sign-in.",
+      "If you can’t use your existing Duo method, follow the guide’s alternate sign-in steps using a phone call if that option is available.",
+      "If the phone-call option is missing and you can’t otherwise verify, contact the Service Desk."
+    ],
+    sources: [guides.newPhone]
+  },
+  addDevice: {
+    title: "Add your phone under My Security",
+    steps: [
+      "Sign in to UMD Account Management using your working Duo method.",
+      "Open My Security, then select Add a device under Duo Devices.",
+      "Enter the device details and follow the activation prompts."
+    ],
+    sources: [guides.duo]
+  },
+  noDuo: {
+    title: "Get help restoring your Duo access",
+    steps: [
+      "At the Duo prompt, open Other options to check for an enrolled method you can still use.",
+      "If none are available, contact the UMD IT Service Desk and explain that you can’t complete Duo verification."
+    ],
+    sources: [guides.duo, guides.contact]
+  },
+  missingCourse: {
+    title: "Look for your class under All Courses",
+    steps: [
+      "Open ELMS-Canvas, select Courses, and open All Courses.",
+      "If the course is published and listed, star it to show it on your dashboard. If it’s listed as unpublished, ask your instructor when it will open.",
+      "If it’s missing and you just registered, allow time for enrollment to sync. Follow up with your instructor or the Service Desk if you still need help."
+    ],
+    sources: [guides.courses]
+  },
+  loginCanvas: {
+    title: "Sign in with your UMD Directory ID",
+    steps: [
+      "Open elms.umd.edu and sign in with your Directory ID and passphrase.",
+      "If you’re new to UMD, allow time for your Directory ID and course enrollment to be set up. If your passphrase or Duo is the issue, choose that topic for recovery steps."
+    ],
+    action: guide("Open ELMS-Canvas", "https://elms.umd.edu/"),
+    sources: [guides.canvasLogin]
+  },
+  missingItem: {
+    title: "Check whether your instructor published the item",
+    steps: [
+      "Open the course and check its Modules or Assignments area for the missing item.",
+      "Ask your instructor whether the item has been published. Include the course name and the exact assignment, quiz, or page you’re trying to open."
+    ],
+    sources: [guides.canvasItem]
+  }
+};
+
+const categoryRules = {
+  printing: [[/\bprint(?:er|ers|ing|ed)?\b|\bpharos\b|\bterrapin express\b/, 5], [/\bprint job\b|\brelease station\b|\bmckeldin\b/, 3]],
+  wifi: [[/\beduroam\b|\bwi[ -]?fi\b|\bwireless\b|\bsecurew2\b/, 6], [/\binternet\b|\bnetwork\b|\bhotspot\b/, 3]],
+  account: [[/\bpassphrase\b|\bpassword\b|\bdirectory id\b/, 5], [/\baccount\b|\bsign[ -]?in\b|\blog[ -]?in\b|\blocked out\b/, 2]],
+  duo: [[/\bduo\b|\bmfa\b|\b2fa\b|\b(?:two|multi)[ -]factor\b/, 8], [/\bnew phone\b|\bpush notification\b/, 3]],
+  canvas: [[/\bcanvas\b|\belms\b/, 6], [/\bmissing (?:class|course|assignment)\b|\bcourse dashboard\b/, 5], [/\bassignment\b|\bcourse\b|\bquiz\b/, 2]]
+};
+
+function classify(description) {
+  const options = Object.entries(categoryRules).map(([topic, rules]) => [
+    topic, rules.reduce((score, [pattern, weight]) => score + (pattern.test(description.toLowerCase()) ? weight : 0), 0)
+  ]);
+  options.sort((a, b) => b[1] - a[1]);
+  return options[0][1] > options[1][1] ? options[0][0] : "other";
+}
+
+function matchDetail(topic, detail, initial) {
+  const text = detail.toLowerCase();
+  const context = initial.toLowerCase() + " " + text;
+  switch (topic) {
+    case "printing":
+      if (/balance|no funds|insufficient|terrapin express|rejected.*card|card.*(?:work|declin)/.test(text)) return "funds";
+      if (/nothing (?:printed|came out)|(?:won.t|didn.t|doesn.t) print|missing|no (?:job|pages?)|not (?:printing|showing)|sent (?:it|the|my)|stuck|release/.test(text)) {
+        return /mckeldin|terrapin learning commons|\btlc\b/.test(context) ? "mckeldin" : "release";
+      }
+      if (/how (?:do|can) i print|first time|need to print/.test(text)) return "firstPrint";
+      break;
+    case "wifi":
+      if (/everyone|other (?:people|devices|students)|whole (?:floor|building)|outage|all of us/.test(text)) return "outage";
+      if (/first time|new (?:phone|laptop|device)|set(?:ting)? up|never connected/.test(text)) return "setup";
+      if (/used to|keeps|again|drop|stop|changed|previously|before/.test(text)) return "reconnect";
+      break;
+    case "account":
+      if (/no (?:recovery|verified)|(?:can.t|cannot|don.t) (?:access|use|have|reach).*(?:phone|email|recovery)/.test(text)) return "locked";
+      if (/know my|want to change|update my/.test(text)) return "update";
+      if (/forgot|recovery|reset|verified/.test(text)) return "reset";
+      break;
+    case "duo":
+      if (/same (?:phone )?number|kept (?:my|the) number/.test(text)) return "samePhone";
+      if (/no (?:other |backup )?(?:device|method)|lost|locked out|(?:can.t|cannot) (?:verify|use|approve)/.test(text)) return "noDuo";
+      if (/another|backup|still (?:use|have|verify)|old phone works/.test(text)) return "addDevice";
+      break;
+    case "canvas":
+      if (/sign[ -]?in|log[ -]?in/.test(text)) return "loginCanvas";
+      if (/assignment|quiz|page/.test(text)) return "missingItem";
+      if (/course|class|dashboard/.test(text)) return "missingCourse";
+  }
+  return null;
+}
+
+if (typeof module !== "undefined") module.exports = { classify, matchDetail, topics, guides, fixes };
+"use strict";
+
+const conversation = document.querySelector("#conversation");
+const interaction = document.querySelector("#interaction");
+const reset = document.querySelector("#reset");
+const topicGrid = document.querySelector("#topics");
+const greeting = "Hi! What tech problem can I help you with today?";
+const problemExample = "For example, I sent a print job at McKeldin, but nothing came out.";
+const icons = { print: "▤", wifi: "◔", user: "♙", shield: "◈", book: "▣", more: "···" };
+const state = { topic: null, description: "", detail: "", fix: null };
+
+function node(tag, text, className) {
+  const element = document.createElement(tag);
+  if (text) element.textContent = text;
+  if (className) element.className = className;
+  return element;
+}
+
+function button(label, className, onClick) {
+  const control = node("button", label, className);
+  control.type = "button";
+  control.addEventListener("click", onClick);
+  return control;
+}
+
+function link({ label, url }, className) {
+  const anchor = node("a", label, className);
+  anchor.href = url;
+  if (url.startsWith("https:")) {
+    anchor.target = "_blank";
+    anchor.rel = "noopener";
+  }
+  return anchor;
+}
+
+function focusContent(element) {
+  element.tabIndex = -1;
+  element.focus();
+}
+
+function say(message, speaker = "bot", label = "") {
+  const bubble = node("div", "", "message " + speaker);
+  if (label) bubble.append(node("small", label));
+  bubble.append(node("p", message));
+  conversation.append(bubble);
+  return bubble;
+}
+
+function textForm({ label, placeholder, submit, handler }) {
+  const form = node("form");
+  const fieldLabel = node("label", label, "form-title");
+  fieldLabel.htmlFor = "problem-input";
+  const field = node("textarea");
+  field.id = "problem-input";
+  field.placeholder = placeholder;
+  field.maxLength = 1000;
+  field.required = true;
+  field.setAttribute("aria-describedby", "privacy form-error");
+  const error = node("p", "", "error");
+  error.id = "form-error";
+  error.setAttribute("role", "status");
+  const send = node("button", submit, "primary");
+  send.type = "submit";
+  const actions = node("div", "", "form-actions");
+  actions.append(error, send);
+  form.append(fieldLabel, field, actions);
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const value = field.value.trim();
+    if (!value) {
+      error.textContent = "Enter a brief description to continue.";
+      field.focus();
+      return;
+    }
+    handler(value);
+  });
+  field.addEventListener("input", () => { error.textContent = ""; });
+  return form;
+}
+
+function chooseTopic(topic, description = "") {
+  state.topic = topic;
+  state.description = description;
+  state.detail = "";
+  state.fix = null;
+  conversation.replaceChildren();
+  say(greeting);
+  say(description || topics[topic].label, "user", "You");
+  reset.hidden = false;
+  for (const item of topicGrid.children) {
+    item.setAttribute("aria-pressed", String(item.dataset.topic === topic));
+  }
+  showQuestion(topic);
+}
+
+function showQuestion(topic) {
+  const question = say(topics[topic].question, "bot", "Issue summary · " + topics[topic].label);
+  const choices = node("div", "", "choices");
+  if (topic === "other") {
+    for (const [id, info] of Object.entries(topics)) {
+      if (id !== "other") choices.append(button(info.label, "choice", () => chooseTopic(id, state.description)));
+    }
+    choices.append(button("Something else", "choice", showMiscPrompt));
+  } else {
+    for (const [id, label] of topics[topic].choices) {
+      choices.append(button(label, "choice", () => showFix(id, label)));
+    }
+    choices.append(button("Something else", "choice", () => {
+      const form = interaction.querySelector("form");
+      form.querySelector("textarea").focus();
+    }));
+  }
+  const form = textForm({
+    label: "Or type your answer",
+    placeholder: topic === "printing" ? "For example, the second-floor printer at McKeldin. I sent the document, but nothing came out." : "Tell me what happened.",
+    submit: "Send answer",
+    handler: handleDetail
+  });
+  interaction.replaceChildren(choices, form);
+  form.style.marginTop = "1rem";
+  focusContent(question);
+}
+
+function showMiscPrompt() {
+  const prompt = say("Tell me what happened, or continue to the Service Desk for more help.");
+  const form = textForm({
+    label: "Add a detail",
+    placeholder: "Include the device or campus service and what went wrong.",
+    submit: "Send answer",
+    handler: handleDetail
+  });
+  const desk = button("Continue to the Service Desk", "secondary", showHandoff);
+  interaction.replaceChildren(form, desk);
+  desk.style.marginTop = ".7rem";
+  focusContent(prompt);
+}
+
+function handleDetail(detail) {
+  if (state.topic === "other") {
+    const topic = classify(detail);
+    if (topic !== "other") {
+      chooseTopic(topic, [state.description, detail].filter(Boolean).join("\n"));
+      return;
+    }
+  } else {
+    const fix = matchDetail(state.topic, detail, state.description);
+    if (fix) {
+      showFix(fix, detail);
+      return;
+    }
+  }
+  state.detail = detail;
+  say(detail, "user", "You");
+  const reply = say("The guides don’t cover that exact situation. The Service Desk can take a closer look.");
+  interaction.replaceChildren(
+    button("Continue to the Service Desk", "primary", showHandoff),
+    button("Choose another topic", "secondary", () => chooseTopic("other", state.description))
+  );
+  focusContent(reply);
+}
+
+function showFix(id, detail) {
+  state.detail = detail;
+  state.fix = id;
+  const fix = fixes[id];
+  say(detail, "user", "You");
+  const card = node("section", "", "result");
+  card.append(node("h3", fix.title));
+  const steps = node("ol");
+  for (const step of fix.steps) steps.append(node("li", step));
+  card.append(steps);
+  if (fix.action) card.append(link(fix.action, "primary"));
+  const references = node("div", "", "references");
+  for (const source of fix.sources) references.append(link(source));
+  card.append(references);
+  conversation.append(card);
+  say("Did this fix the problem?");
+  const choices = node("div", "", "choices");
+  choices.append(
+    button("Yes, it’s fixed", "primary", () => {
+      say("Yes, it’s fixed", "user", "You");
+      focusContent(say("Glad it’s fixed. This chat is complete."));
+      interaction.replaceChildren(button("Start a new chat", "secondary", () => start(true)));
+    }),
+    button("No, I still need help", "secondary", () => {
+      say("No, I still need help", "user", "You");
+      showHandoff();
+    })
+  );
+  interaction.replaceChildren(choices);
+  focusContent(card);
+}
+
+function showHandoff() {
+  const card = node("section", "", "result handoff");
+  card.append(
+    node("h3", "Continue with the UMD IT Service Desk"),
+    node("p", "Review and copy this summary. Paste it into a support request or use it when you call.")
+  );
+  const label = node("label", "Support summary", "form-title");
+  label.htmlFor = "handoff-summary";
+  label.style.marginTop = ".75rem";
+  const field = node("textarea");
+  field.id = "handoff-summary";
+  field.value = [
+    "Topic: " + topics[state.topic].label,
+    state.description && "Problem: " + state.description,
+    state.detail && "Details: " + state.detail,
+    state.fix && "Suggested fix: " + fixes[state.fix].title + " (issue unresolved)"
+  ].filter(Boolean).join("\n");
+  const actions = node("div", "", "form-actions");
+  const status = node("p", "", "copy-status");
+  status.setAttribute("role", "status");
+  actions.append(
+    button("Copy summary", "secondary", async () => {
+      try {
+        await navigator.clipboard.writeText(field.value);
+        status.textContent = "Summary copied.";
+      } catch {
+        field.focus();
+        field.select();
+        status.textContent = "Summary selected. Use your device’s Copy command.";
+      }
+    }),
+    link({ label: "Open support portal", url: guides.contact.url }, "primary"),
+    link({ label: "Call 301-405-1500", url: "tel:+13014051500" }, "secondary")
+  );
+  card.append(label, field, actions, status);
+  conversation.append(card);
+  interaction.replaceChildren();
+  focusContent(card);
+}
+
+function start(focus) {
+  Object.assign(state, { topic: null, description: "", detail: "", fix: null });
+  conversation.replaceChildren();
+  say(greeting);
+  reset.hidden = true;
+  for (const entry of topicGrid.children) entry.setAttribute("aria-pressed", "false");
+  const form = textForm({
+    label: "Describe your issue",
+    placeholder: problemExample,
+    submit: "Create Summary",
+    handler: (description) => chooseTopic(classify(description), description)
+  });
+  interaction.replaceChildren(form);
+  if (focus) form.querySelector("textarea").focus();
+}
+
+for (const [topic, info] of Object.entries(topics)) {
+  const shortcut = button("", "topic", () => chooseTopic(topic));
+  shortcut.dataset.topic = topic;
+  shortcut.setAttribute("aria-pressed", "false");
+  const icon = node("span", icons[info.icon], "topic-icon");
+  icon.setAttribute("aria-hidden", "true");
+  shortcut.append(icon, node("span", info.label));
+  topicGrid.append(shortcut);
+}
+
+for (const source of Object.values(guides)) {
+  const item = node("li");
+  item.append(link(source));
+  document.querySelector("#source-list").append(item);
+}
+reset.addEventListener("click", () => start(true));
+start(false);
+</script>
+</body>
+</html>
